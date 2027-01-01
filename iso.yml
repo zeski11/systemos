@@ -1,0 +1,18 @@
+name: Buduj ISO
+on: [push, workflow_dispatch]
+
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+      options: --privileged
+    steps:
+      - run: pacman -Syu --noconfirm archiso
+      - uses: actions/checkout@v5
+      - run: bash build.sh
+      - uses: actions/upload-artifact@v6
+        with:
+          name: moj-linux
+          path: out/*.iso
+          if-no-files-found: error
