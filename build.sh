@@ -11,7 +11,7 @@ tr -d '\r' < pakiety.txt >> "$P/packages.x86_64"
 
 # Siec: NetworkManager zamiast systemd-networkd i iwd z profilu releng
 find "$S" \( -name 'systemd-networkd*' -o -name 'iwd.service' \
-  -o -name 'dbus-org.freedesktop.network1.service' \) -delete
+  -o -name 'dbus-org.freedesktop.network1.service' \) -prune -exec rm -rf {} +
 
 mkdir -p "$S/multi-user.target.wants" "$A/etc/sddm.conf.d" \
   "$A/etc/sudoers.d" "$A/etc/skel/.config/autostart" "$A/usr/local/bin"
